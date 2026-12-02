@@ -444,6 +444,78 @@ h2 em, h1 em { color: var(--gold); }
   .post-cta .btn { width: 100%; }
 }
 
+/* ---------- Quote pop-up (built by script.js; its settings are at the top of that file) ---------- */
+.quote-dialog {
+  width: min(100% - 28px, 540px); max-width: none; max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px);
+  padding: 0; border: 0; border-radius: 28px; background: var(--white); color: var(--ink);
+  overflow: auto; overscroll-behavior: contain;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(224, 198, 129, .45);
+}
+.quote-dialog[open] { animation: quoteIn .5s var(--ease); }
+.quote-dialog::backdrop { background: rgba(18, 26, 24, .62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: quoteFade .35s ease; }
+@keyframes quoteIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+@keyframes quoteFade { from { opacity: 0; } }
+
+.quote-head {
+  position: relative; padding: 28px 72px 24px 30px; color: var(--cream);
+  background: radial-gradient(420px 220px at 100% 0%, rgba(192, 148, 65, .3), transparent 70%), linear-gradient(160deg, #3a4b47, var(--green-900));
+  border-bottom: 1px solid rgba(192, 148, 65, .5);
+}
+.quote-head img { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(224, 198, 129, .4); margin-bottom: 14px; }
+.quote-head h2, .quote-teaser h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); outline: none; }
+.quote-head h2 em, .quote-teaser h2 em { color: var(--gold-light); }
+.quote-head p, .quote-teaser p { margin-top: 10px; color: var(--muted-light); font-size: .98rem; line-height: 1.5; }
+.quote-close {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(224, 198, 129, .45); background: rgba(255, 255, 255, .06); color: var(--cream);
+  transition: background .25s, transform .25s var(--ease);
+}
+.quote-close:hover { background: rgba(224, 198, 129, .2); transform: rotate(90deg); }
+.quote-close .ico { width: 18px; height: 18px; stroke-width: 2; }
+
+.quote-form { padding: 22px 26px 20px; gap: 14px; }
+.quote-form[hidden], .quote-done[hidden] { display: none; }
+.quote-form .field-row { gap: 12px; }
+.quote-form .field input { padding: 13px 14px; }
+.quote-consent { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; font-size: .84rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.quote-consent input { width: 22px; height: 22px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.quote-consent.invalid { color: #b3372b; }
+.quote-consent.invalid input { outline: 2px solid #b3372b; outline-offset: 2px; }
+.quote-form .form-status:empty { display: none; }
+.quote-form .form-fine a { color: var(--gold-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.quote-done { display: grid; gap: 22px; justify-items: center; text-align: center; padding: 36px 30px 38px; }
+.quote-done p { font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; color: var(--green); }
+
+/* 'corner' on computers: a card in the bottom right corner, nothing dimmed, the page stays usable */
+.quote-dialog.is-corner { position: fixed; inset: auto 24px 24px auto; margin: 0; z-index: 95; width: min(100% - 28px, 400px); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); border-radius: 24px; }
+.is-corner .quote-head { padding: 22px 66px 18px 24px; }
+.is-corner .quote-head img { display: none; }
+.is-corner .quote-head h2 { font-size: 1.9rem; }
+.is-corner .quote-head p { margin-top: 6px; font-size: .92rem; }
+.is-corner .quote-form { padding: 18px 20px 16px; gap: 12px; }
+.is-corner .quote-form .field input { padding: 11px 12px; }
+.is-corner .quote-consent { font-size: .8rem; }
+
+/* phones: a small panel that slides up from the bottom; the form opens when the visitor taps it */
+.quote-teaser {
+  position: fixed; z-index: 95; left: 0; right: 0; bottom: 0; color: var(--cream);
+  padding: 20px var(--gutter) calc(16px + env(safe-area-inset-bottom));
+  background: radial-gradient(360px 180px at 100% 0%, rgba(192, 148, 65, .3), transparent 70%), linear-gradient(160deg, #3a4b47, var(--green-900));
+  border-top: 1px solid rgba(224, 198, 129, .6); border-radius: 24px 24px 0 0; box-shadow: 0 -26px 50px -26px rgba(0, 0, 0, .7);
+  transform: translateY(105%); visibility: hidden; transition: transform .6s var(--ease), visibility .6s;
+}
+.quote-teaser.is-in { transform: none; visibility: visible; }
+.quote-teaser h2 { font-size: 1.8rem; padding-right: 52px; }
+.quote-teaser p { margin: 6px 0 14px; font-size: .93rem; }
+.quote-teaser .quote-close { top: 12px; right: 12px; }
+
+@media (max-width: 680px) {
+  .quote-head { padding: 22px 66px 20px 20px; }
+  .quote-head img { display: none; }
+  .quote-form { padding: 18px 18px 16px; }
+  .quote-form .quote-names { grid-template-columns: 1fr 1fr; }
+}
+
 /* ---------- Mobile quick bar ---------- */
 .mobile-bar { display: none; }
 

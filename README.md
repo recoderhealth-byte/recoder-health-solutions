@@ -9,7 +9,7 @@ privacy.html     privacy policy (linked from the footer), also in both languages
 blog/            the blog: index.html lists the posts, one folder per post
 styles.css       all styling (brand colours are the variables at the top)
 lang.js          the English / Español switch
-script.js        menu, scroll effects, tabs, Calendly loader, contact form
+script.js        menu, scroll effects, tabs, Calendly loader, contact form, quote pop-up
 assets/          logo, bull mark, portrait, favicons, social-share image
 robots.txt  sitemap.xml
 ```
@@ -68,6 +68,22 @@ The form works out of the box by opening a pre-filled email to recoderhealth@gma
 her inbox directly instead, create a free form at [Formspree](https://formspree.io) (or similar) and paste its URL
 into `FORM_ENDPOINT` at the top of `script.js`.
 
+## Quote pop-up
+
+A "Request a free quote" form (first name, last name, phone, email, a consent tick) that opens by itself a few
+seconds after a page loads, on the home page and the blog (every page that loads `script.js`; not the privacy page).
+
+- **Computers:** a form in the middle of the screen with the page dimmed behind it. **Phones:** a small panel
+  slides up from the bottom; the form opens when the visitor taps it.
+- **Where entries go:** the same way as the contact form (see above). The entry carries the exact consent sentence
+  the visitor ticked, their language and the page they were on.
+- **How often:** once shown, it stays away for 7 days. A visitor who sent either form, or booked a call in the
+  calendar, never gets it again. This is remembered in the visitor's own browser only.
+- **Settings:** `QUOTE_POPUP` at the top of `script.js`: `enabled` (set `false` to switch it off), `delaySeconds`,
+  `quietDays`, and `desktop` (`'center'`, or `'corner'` for a card in the bottom right that leaves the page usable).
+- **Wording:** the `quote` blocks inside `TEXT` in `script.js`, English and Spanish side by side.
+- **Look:** the "Quote pop-up" block in `styles.css`.
+
 ## Blog
 
 `blog/index.html` lists the posts (newest first); each post is `blog/<post-name>/index.html` and uses the site's
@@ -90,6 +106,8 @@ in `blog/index.html` and point it at the new folder, and add the address to `sit
 - **Enrollment dates**: the Marketplace card says only "Begins Nov 1" because end dates change by state and year.
   Add the current deadline once she confirms it.
 - **Privacy policy**: adapted from the structure of Chasin' Coverage's policy; confirm it matches her practices.
+- **Quote pop-up**: the title ("Request a free quote"), the consent sentence by the tick box and their Spanish are
+  a draft. Karla confirms the wording, and whether a pop-up like this fits her company's advertising rules.
 - **Licensing**: the site claims only what is on her business card (licensed health insurance advisor, NPN
   21039849). Add the states she is licensed in if she wants them shown.
 
