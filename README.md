@@ -6,6 +6,7 @@ Plain HTML, CSS and a little JavaScript: **no build step, no dependencies.**
 ```
 index.html       the site (English text, with the Spanish next to it in data-es="..." attributes)
 privacy.html     privacy policy (linked from the footer), also in both languages
+blog/            the blog: index.html lists the posts, one folder per post
 styles.css       all styling (brand colours are the variables at the top)
 lang.js          the English / Español switch
 script.js        menu, scroll effects, tabs, Calendly loader, contact form
@@ -66,6 +67,15 @@ the link into a text or Facebook post.
 The form works out of the box by opening a pre-filled email to recoderhealth@gmail.com. To have messages arrive in
 her inbox directly instead, create a free form at [Formspree](https://formspree.io) (or similar) and paste its URL
 into `FORM_ENDPOINT` at the top of `script.js`.
+
+## Blog
+
+`blog/index.html` lists the posts (newest first); each post is `blog/<post-name>/index.html` and uses the site's
+header, footer and disclosures. Posts are English only; Spanish readers see a one-line note saying so.
+
+To add a post: copy an existing post folder under a new name, swap in the title, description, picture and article
+text (pictures go in `assets/blog/`, never linked from another site), copy its `<article class="post-card">` block
+in `blog/index.html` and point it at the new folder, and add the address to `sitemap.xml`.
 
 ## Things Karla should confirm (draft copy)
 

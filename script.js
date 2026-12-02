@@ -183,9 +183,9 @@
       if (entries.some((e) => e.isIntersecting)) { loadCalendly(); io.disconnect(); }
     }, { rootMargin: '900px 0px' });
     io.observe(contact);
-  } else {
+  } else if (contact) {
     loadCalendly();
-  }
+  }   // pages without the contact section (blog) never load Calendly
 
   /* ---------------- Contact form ---------------- */
   const form = $('#contactForm');
