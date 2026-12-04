@@ -56,11 +56,26 @@ the link into a text or Facebook post.
 
 - **Google Search Console**: add the domain, then submit `https://recoderhealthsolutions.com/sitemap.xml`.
   The page already has a title, description, social tags and `InsuranceAgency` structured data.
-- **Google Business Profile**: use `https://recoderhealthsolutions.com` as the website. A business address (or
-  service area) on the profile is what lets Google show her in local results. Once Karla has her review link, add a
-  "Leave a Google review" link in the Contact section (there is a commented-out spot in `index.html`).
+- **Google Business Profile**: "Recoder Health solutions LLC", place ID `ChIJlatqxXWOIGYRRFoAIlKWVF8`. Its reviews
+  are shown on the home page; see "Google reviews" below.
 - **Analytics** (optional): paste the Google tag from Google Analytics into the `<head>` of `index.html`. If you add
   analytics, mention it in `privacy.html` (section 4).
+
+## Google reviews
+
+The home page has a "Google reviews" section (`id="reviews"`, between "How it works" and the FAQ). It is plain HTML,
+typed in by hand: no Google script, no API key, no outside service, nothing loads from Google until a visitor clicks
+a button.
+
+- **What it shows:** the rating line (`5.0 from 17 Google reviews (December 2026)`), six reviews copied word for word
+  from her Google profile with the reviewer's first name and last initial, and two buttons: "Read all 17 reviews on
+  Google" and "Leave a review" (Google's own links for her place ID).
+- **Keep it current:** when new reviews come in, update the number in the rating line (English and the `data-es`
+  Spanish) and on the "Read all" button. To swap a review, copy one `<figure class="review">` block and paste the
+  new text exactly as written on Google. Never edit a reviewer's words, never show a review that is not on Google.
+- **Language:** reviews stay in English as written; Spanish visitors see a one-line note saying so.
+- **Not added on purpose:** review stars in the structured data. Google does not show stars for reviews a business
+  puts on its own site about itself, and marking them up anyway can count against the site.
 
 ## Contact form
 

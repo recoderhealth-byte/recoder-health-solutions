@@ -590,6 +590,35 @@ h2 em, h1 em { color: var(--gold); }
   .mobile-bar .btn { padding: 14px 12px; }
 }
 
+/* ---------- Google reviews (home page) ---------- */
+.reviews::before { content: ""; position: absolute; inset: 0; background: radial-gradient(760px 460px at 88% 10%, rgba(192, 148, 65, .16), transparent 65%); pointer-events: none; }
+.reviews .wrap { position: relative; }
+.reviews-score { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font-size: 1.08rem; color: var(--muted-light); }
+.reviews-score strong { color: #fff; font-size: 1.2em; }
+.reviews-score .nowrap { white-space: nowrap; }
+.review-stars { display: inline-flex; gap: 3px; color: var(--gold-light); }
+.review-stars .ico { width: 1.05em; height: 1.05em; fill: currentColor; stroke: none; }
+.review-stars-lg .ico { width: 1.35em; height: 1.35em; }
+.lang-note-dark { background: rgba(255, 255, 255, .06); border-color: rgba(224, 198, 129, .3); color: var(--muted-light); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review { margin: 0; display: flex; flex-direction: column; gap: 16px; padding: 26px 24px 24px; border-radius: 18px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(224, 198, 129, .22); transition: background .3s, border-color .3s; }
+.review:hover { background: rgba(255, 255, 255, .08); border-color: rgba(224, 198, 129, .45); }
+.review blockquote { margin: 0; flex: 1; }
+.review blockquote p { font-size: .98rem; line-height: 1.62; color: var(--cream); }
+.review blockquote p::before { content: "\201C"; display: block; font-family: var(--serif); font-size: 3rem; line-height: .6; color: var(--gold); margin-bottom: 6px; }
+.review figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-top: 14px; border-top: 1px solid rgba(224, 198, 129, .2); font-size: .9rem; color: var(--muted-light); }
+.review figcaption strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: #fff; }
+.reviews-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: clamp(34px, 4vw, 48px); }
+@media (max-width: 1080px) {
+  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  /* Phones: one swipeable row instead of six stacked cards */
+  .reviews-grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
+  .review { scroll-snap-align: start; }
+  .reviews-actions .btn { width: 100%; }
+}
+
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
